@@ -6,6 +6,7 @@ use Illuminate\Support\Str;
 use TCG\Voyager\Facades\Voyager;
 use TCG\Voyager\Widgets\BaseDimmer;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 class DevisDimmer extends BaseDimmer
 {
@@ -44,6 +45,9 @@ class DevisDimmer extends BaseDimmer
      */
     public function shouldBeDisplayed()
     {
-        return Auth::user()->can('browse', Voyager::model('User'));
+        // Masque le widget si le module BREAD n'existe pas (évite "Route [...] not defined")
+        // ou si l'utilisateur n'a pas le droit de consulter ce module.
+        return Route::has('voyager.devis.index')
+            && Auth::user()->can('browse', app(\App\Models\Devis::class));
     }
 }

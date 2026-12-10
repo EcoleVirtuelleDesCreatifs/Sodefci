@@ -66,7 +66,7 @@
           <div class="navbar-header">
             <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
             <i class="fa fa-bars"></i></button>
-            <a class="navbar-brand sticky_logo" href="/"><img src="{{ asset('assets/images/logo.png') }}" class="logo" alt=""></a>
+            <a class="navbar-brand sticky_logo" href="/"><img src="{{ asset('assets/images/logo.png') }}" class="logo" alt="SODEFCI"></a>
           </div>
           <!-- End Header Navigation -->
 
@@ -77,10 +77,10 @@
 
               </li>
 
-              <li class="dropdown">
+              <li class="dropdown {{ Request::is('notre-histoire') ?  'active' : '' }}">
                 <a href="{{ route('pages.about')}}" class="">NOTRE HISTOIRE</a>
               </li>
-              <li class="dropdown {{ Request::is('notre-histoire') ?  'active' : '' }}">
+              <li class="dropdown {{ Request::is('nos-services') ?  'active' : '' }}">
                 <a href="{{ route('pages.services') }}" class="">Notre expertise</a>
               </li>
 
@@ -153,12 +153,12 @@
     <div class="row border-bottom">
       <div class="col-sm-6 col-md-3">
         <div class="widget dark">
-          <img class="mt-5 mb-20" alt="" src="images/logo.png">
+          <img class="mt-5 mb-20" alt="SODEFCI" src="{{ asset('assets/images/logo.png') }}">
           <p>Koumassi Nord -Est</p>
           <ul class="list-inline mt-5">
-            <li class="m-0 pl-10 pr-10"> <i class="fa fa-phone text-theme-color-2 mr-5"></i> <a class="text-gray" href="#.">27 21 34 49 92</a> </li>
-            <li class="m-0 pl-10 pr-10"> <i class="fa fa-envelope-o text-theme-color-2 mr-5"></i> <a class="text-gray" href="#.">contact@sodefci.com</a> </li>
-            <li class="m-0 pl-10 pr-10"> <i class="fa fa-globe text-theme-color-2 mr-5"></i> <a class="text-gray" href="">www.sodefci.com</a> </li>
+            <li class="m-0 pl-10 pr-10"> <i class="fa fa-phone text-theme-color-2 mr-5"></i> <a class="text-gray" href="tel:+2252721344992">27 21 34 49 92</a> </li>
+            <li class="m-0 pl-10 pr-10"> <i class="fa fa-envelope-o text-theme-color-2 mr-5"></i> <a class="text-gray" href="mailto:contact@sodefci.com">contact@sodefci.com</a> </li>
+            <li class="m-0 pl-10 pr-10"> <i class="fa fa-globe text-theme-color-2 mr-5"></i> <a class="text-gray" href="/">www.sodefci.com</a> </li>
           </ul>
         </div>
       </div>
@@ -171,7 +171,7 @@
             <div class="clearfix"></div>
           </div>
           <ul class="list angle-double-right list-border">
-            <li> <a href="\">ACCUEIL </a></li>
+            <li> <a href="/">ACCUEIL </a></li>
             <li> <a href="{{ route('pages.services') }}">Nos services </a></li>
             <li> <a href="{{ route('pages.valeur') }}">Nos valeurs</a></li>
             <li> <a href="{{ route('pages.about') }}">Notre histoire</a></li>
@@ -261,7 +261,7 @@
     <div class="container">
       <div class="row">
         <div class="col-md-6 col-sm-5">
-          <p class="font-11 text-black-777 m-0 copy-right">Copyright: 2023 <a href="#."><span class="color_red">SODEFCI</span></a>. Tous droits reservés</p>
+          <p class="font-11 text-black-777 m-0 copy-right">Copyright: {{ date('Y') }} <a href="/"><span class="color_red">SODEFCI</span></a>. Tous droits reservés</p>
         </div>
         <div class="col-md-6 col-sm-7 text-right">
           <div class="widget no-border m-0">
@@ -281,6 +281,7 @@
 
 
 <!-- Modal -->
+@php($modalForm = old('_form') === 'modal')
 <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
@@ -308,53 +309,52 @@ Laissez-nous un message, un membre de l'équipe de SODEFCI vous contactera dans 
             <div role="tabpanel" class="tab-pane active" id="home">
               <div class="row">
                 <div class="col-md-12"><h3>Besoin</h3></div>
-                <form class="callus padding-bottom" id="contact-form" action="{{ route('contact.store') }}" method="post">
+                <form class="callus padding-bottom" id="modal-contact-form" action="{{ route('contact.store') }}" method="post">
 
                     @csrf
+                    <input type="hidden" name="_form" value="modal">
                     <div class="col-md-4 col-sm-4 col-xs-12">
                         <div class="form-group single-query">
                               <label><strong>Nom</strong></label>
-                            <input type="text" name="name" value="{{ old('name') }}"  class="form-control  @error('name') is-invalid @enderror">
-                            @error('name')
+                            <input type="text" name="name" value="{{ $modalForm ? old('name') : '' }}"  class="form-control  @if ($modalForm) @error('name') is-invalid @enderror @endif">
+                            @if ($modalForm) @error('name')
                                   <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            @enderror @endif
                         </div>
                     </div>
 
                     <div class="col-md-4 col-sm-4 col-xs-12">
-                        <div class="form-group single-query"">
+                        <div class="form-group single-query">
                               <label><strong>Adresse E-mail</strong></label>
-                              <input type="email" name="email" value="{{ old('email') }}" class="form-control  @error('email') is-invalid @enderror">
-                              @error('email')
+                              <input type="email" name="email" value="{{ $modalForm ? old('email') : '' }}" class="form-control  @if ($modalForm) @error('email') is-invalid @enderror @endif">
+                              @if ($modalForm) @error('email')
                                   <div class="invalid-feedback">{{ $message }}</div>
-                             @enderror
+                             @enderror @endif
                         </div>
                     </div>
 
                     <div class="col-md-4 col-sm-4 col-xs-12">
-                        <div class="form-group single-query"">
+                        <div class="form-group single-query">
                               <label><strong>Contact</strong></label>
-                            <input type="number" name="number"  value="{{ old('number') }}" class="form-control  @error('number') is-invalid @enderror">
-                            @error('number')
+                            <input type="tel" name="number"  value="{{ $modalForm ? old('number') : '' }}" class="form-control  @if ($modalForm) @error('number') is-invalid @enderror @endif">
+                            @if ($modalForm) @error('number')
                                  <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            @enderror @endif
                           </div>
                     </div>
 
                         <div class="col-md-12">
-                            <div class="form-group single-query"">
+                            <div class="form-group single-query">
                                       <label><strong>Votre besoin</strong></label>
-                                      <textarea name="message"  class="form-control  @error('message') is-invalid @enderror" id="message">
-                                          {{ old('message') }}
-                                      </textarea>
-                                      @error('message')
+                                      <textarea name="message"  class="form-control  @if ($modalForm) @error('message') is-invalid @enderror @endif" id="modal_message">{{ $modalForm ? old('message') : '' }}</textarea>
+                                      @if ($modalForm) @error('message')
                                          <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
+                                    @enderror @endif
                                 </div>
                         </div>
 
                         <div class="col-md-12">
-                            <button type="submit" class="btn_fill" id="btn_submit" name="btn_submit">Envoyer</button>
+                            <button type="submit" class="btn_fill" id="modal_btn_submit">Envoyer</button>
                     </div>
 
                 </form>
@@ -397,8 +397,6 @@ Laissez-nous un message, un membre de l'équipe de SODEFCI vous contactera dans 
 <!--Bootstrap Dropdown-->
 <script src="{{ asset('assets/js/bootstrap-select.js') }}"></script>
 
-<!--Video Popup-->
-<script src="{{ asset('assets/js/videobox/video.js') }}"></script>
 
 <!--Datepicker-->
 <script src="{{ asset('assets/js/datepicker.js') }}"></script>
@@ -439,22 +437,22 @@ Laissez-nous un message, un membre de l'équipe de SODEFCI vous contactera dans 
 <!--Custom Js -->
 <script src="{{ asset('assets/js/functions.js') }}"></script>
 
-<!--Maps & Markers-->
-<script src="{{ asset('assets/js/form.js') }}"></script>
-<script src="{{ asset('assets/js/custom-map.js') }}"></script>
-<script type="text/javascript" src="http://maps.googleapis.com/maps/api/js?key=AIzaSyAOBKD6V47-g_3opmidcmFapb3kSNAR70U"></script>
-<script src="{{ asset('assets/js/gmaps.js') }}"></script>
-<script src="{{ asset('assets/js/contact.js') }}"></script>
 
 <!-- Lightbox2 JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
 <script>
-    lightbox.option({
+    if (window.lightbox) lightbox.option({
         'resizeDuration': 200,
         'wrapAround': true,
         'albumLabel': "Image %1 sur %2"
     });
 </script>
+@if (old('_form') === 'modal' && $errors->any())
+<script>
+    // Rouvre la fenêtre "Besoin d'aide ?" pour afficher les erreurs du formulaire
+    $(function () { $('#myModal').modal('show'); });
+</script>
+@endif
 <!--===== #/REQUIRED JS =====-->
 
 

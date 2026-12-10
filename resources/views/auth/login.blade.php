@@ -11,7 +11,7 @@
         <div class="line_4"></div>
         <div class="line_5"></div>
         <div class="line_6"></div>
-        <a href="/">Accueil</a><span><i class="fa fa-angle-double-right" aria-hidden="true"></i></span><a href="{{ route('pages.about') }}">A propos</a>
+        <a href="/">Accueil</a><span><i class="fa fa-angle-double-right" aria-hidden="true"></i></span><a href="{{ route('login') }}">Espace commercial</a>
       </div>
     </div>
   </div>
@@ -39,7 +39,7 @@
     
                         <div class="col-md-12">
                           <div class="single-query">
-                            <input type="email" name="email" class="keyword-input" placeholder="Nom d'utiliseur">
+                            <input type="email" name="email" value="{{ old('email') }}" class="keyword-input" placeholder="Adresse e-mail" required autofocus>
                             @error('email')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
@@ -47,7 +47,7 @@
                             @enderror
                           </div>
                           <div class="single-query">
-                            <input type="password" name="password" class="keyword-input" placeholder="Mot de passe">
+                            <input type="password" name="password" class="keyword-input" placeholder="Mot de passe" required>
                             @error('password')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>

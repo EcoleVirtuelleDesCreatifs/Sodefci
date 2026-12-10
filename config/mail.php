@@ -89,6 +89,11 @@ return [
     ],
 
     /*
+    | Adresse qui reçoit les notifications des formulaires (devis, produits).
+    */
+    'notification_address' => env('MAIL_NOTIFICATION_ADDRESS', 'bilebossombra@gmail.com'),
+
+    /*
     |--------------------------------------------------------------------------
     | Markdown Mail Settings
     |--------------------------------------------------------------------------

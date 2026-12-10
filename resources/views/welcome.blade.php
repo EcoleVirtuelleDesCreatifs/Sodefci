@@ -67,7 +67,12 @@
                     <div class="popup-video">
                       <img class="img-responsive full-width" src="{{ asset('assets/images/counter.jpg') }}" alt="">
                        <div class="pro-video">
-                            <a title="PRESENTATION DE SODEFCI" data-height="420" data-width="900" class="html5lightbox content-vbtn-color-blue" href="{{ asset('assets/video/video.mp4')}}"><i class="fa fa-play" aria-hidden="true"></i></a>
+                            <a title="PRESENTATION DE SODEFCI" data-fancybox="presentation" data-src="#video-presentation" class="content-vbtn-color-blue" href="javascript:;"><i class="fa fa-play" aria-hidden="true"></i></a>
+                            <div id="video-presentation" style="display:none; padding:0; width:900px; max-width:100%; background:#000;">
+                                <video controls preload="none" playsinline style="width:100%; height:auto; display:block;">
+                                    <source src="{{ asset('assets/video/video.mp4') }}" type="video/mp4">
+                                </video>
+                            </div>
                         </div>
 
                      </div>
