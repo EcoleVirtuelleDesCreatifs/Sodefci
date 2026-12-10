@@ -6,6 +6,7 @@ use Illuminate\Support\Str;
 use TCG\Voyager\Facades\Voyager;
 use TCG\Voyager\Widgets\BaseDimmer;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 class ProductDimmer extends BaseDimmer
 {
@@ -28,7 +29,7 @@ class ProductDimmer extends BaseDimmer
         return view('voyager::dimmer', array_merge($this->config, [
             'icon'   => 'voyager-basket',
             'title'  => "{$count} {$string}",
-            'text'   => "Vous avez {$count} {$string} dans votre base de données. Cliquez sur le bouton pour voir tous les rendez-vous clients des commerciaux.",
+            'text'   => "Vous avez {$count} {$string} dans votre base de données. Cliquez sur le bouton pour voir toutes les demandes de produits.",
             'button' => [
                 'text' => __('Voir tous les produits demandés'),
                 'link' => route('voyager.products.index'),
@@ -44,6 +45,9 @@ class ProductDimmer extends BaseDimmer
      */
     public function shouldBeDisplayed()
     {
-        return Auth::user()->can('browse', Voyager::model('User'));
+        // Masque le widget si le module BREAD n'existe pas (évite "Route [...] not defined")
+        // ou si l'utilisateur n'a pas le droit de consulter ce module.
+        return Route::has('voyager.products.index')
+            && Auth::user()->can('browse', app(\App\Models\Product::class));
     }
 }

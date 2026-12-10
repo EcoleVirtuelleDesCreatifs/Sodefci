@@ -38,18 +38,20 @@ Route::post('/contact-nous/', [ContactController::class, 'store'])->name('contac
 Route::get('/nos-valeurs/', [ValeurController::class, 'index'])->name('pages.valeur');
 Route::get('/mentions-legales/', [MentionsController::class, 'index'])->name('pages.mentions');
 
-//404
+//404 : renvoie un vrai code HTTP 404 (et non 200) pour le SEO
 Route::fallback(function() {
-    return view('404.404'); // la vue 404.blade.php
- });
+    return response()->view('404.404', ['seoPage' => 'default'], 404);
+});
 
 Route::get('/', function () {
     return view('welcome')->with('seoPage', 'welcome');
 });
 
-Auth::routes();
+// Inscription publique désactivée : les comptes commerciaux sont créés depuis l'admin
+Auth::routes(['register' => false]);
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+// Ancien tableau de bord Laravel par défaut : on renvoie vers l'admin Voyager
+Route::redirect('/home', '/admin')->name('home');
 
 
 Route::group(['prefix' => 'admin'], function () {

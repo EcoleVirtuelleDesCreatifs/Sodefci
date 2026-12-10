@@ -11,7 +11,7 @@
                 <div class="line_4"></div>
                 <div class="line_5"></div>
                 <div class="line_6"></div>
-                <a href="index.php">Accueil</a><span><i class="fa fa-angle-double-right" aria-hidden="true"></i></span><a href="service.php">Nos services</a>
+                <a href="/">Accueil</a><span><i class="fa fa-angle-double-right" aria-hidden="true"></i></span><a href="{{ route('pages.services') }}">Nos services</a>
             </div>
         </div>
     </div>

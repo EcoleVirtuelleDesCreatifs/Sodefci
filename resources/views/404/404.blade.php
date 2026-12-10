@@ -11,7 +11,7 @@
         <div class="line_4"></div>
         <div class="line_5"></div>
         <div class="line_6"></div>
-        <a href="/">Accueil</a><span><i class="fa fa-angle-double-right" aria-hidden="true"></i></span><a href="{{ route('pages.about') }}">A propos</a>
+        <a href="/">Accueil</a><span><i class="fa fa-angle-double-right" aria-hidden="true"></i></span><a href="/">Page introuvable</a>
       </div>
     </div>
   </div>
@@ -31,7 +31,6 @@
           <a href="/" class="btn_fill">Retournez à la page d'accueil</a>
         </div>
       </div>
-    </div>
     </div>
   </section>
   <!--===== #/ERROR 404 =====-->

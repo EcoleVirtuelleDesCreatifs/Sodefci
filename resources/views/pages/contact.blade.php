@@ -11,7 +11,7 @@
         <div class="line_4"></div>
         <div class="line_5"></div>
         <div class="line_6"></div>
-        <a href="/">Accueil</a><span><i class="fa fa-angle-double-right" aria-hidden="true"></i></span><a href="{{ route('pages.about') }}">A propos</a>
+        <a href="/">Accueil</a><span><i class="fa fa-angle-double-right" aria-hidden="true"></i></span><a href="{{ route('pages.contact') }}">Contact</a>
       </div>
     </div>
   </div>
@@ -44,42 +44,40 @@
                         <div class="col-md-4 col-sm-4 col-xs-12">
                             <div class="form-group single-query">
                                   <label><strong>Nom</strong></label>
-                                <input type="text" name="name" value="{{ old('name') }}"  class="form-control  @error('name') is-invalid @enderror">
-                                @error('name')
+                                <input type="text" name="name" value="{{ old('name') }}"  class="form-control  @if (old('_form') !== 'modal') @error('name') is-invalid @enderror @endif">
+                                @if (old('_form') !== 'modal') @error('name')
                                       <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                                @enderror @endif
                             </div>
                         </div>
 
                         <div class="col-md-4 col-sm-4 col-xs-12">
-                            <div class="form-group single-query"">
+                            <div class="form-group single-query">
                                   <label><strong>Adresse E-mail</strong></label>
-                                  <input type="email" name="email" value="{{ old('email') }}" class="form-control  @error('email') is-invalid @enderror">
-                                  @error('email')
+                                  <input type="email" name="email" value="{{ old('email') }}" class="form-control  @if (old('_form') !== 'modal') @error('email') is-invalid @enderror @endif">
+                                  @if (old('_form') !== 'modal') @error('email')
                                       <div class="invalid-feedback">{{ $message }}</div>
-                                 @enderror
+                                 @enderror @endif
                             </div>
                         </div>
 
                         <div class="col-md-4 col-sm-4 col-xs-12">
-                            <div class="form-group single-query"">
+                            <div class="form-group single-query">
                                   <label><strong>Contact</strong></label>
-                                <input type="number" name="number"  value="{{ old('number') }}" class="form-control  @error('number') is-invalid @enderror">
-                                @error('number')
+                                <input type="tel" name="number"  value="{{ old('number') }}" class="form-control  @if (old('_form') !== 'modal') @error('number') is-invalid @enderror @endif">
+                                @if (old('_form') !== 'modal') @error('number')
                                      <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                                @enderror @endif
                               </div>
                         </div>
 
                             <div class="col-md-12">
-                                <div class="form-group single-query"">
+                                <div class="form-group single-query">
                                           <label><strong>Votre besoin</strong></label>
-                                          <textarea name="message"  class="form-control  @error('message') is-invalid @enderror" id="message">
-                                              {{ old('message') }}
-                                          </textarea>
-                                          @error('message')
+                                          <textarea name="message"  class="form-control  @if (old('_form') !== 'modal') @error('message') is-invalid @enderror @endif" id="message">{{ old('message') }}</textarea>
+                                          @if (old('_form') !== 'modal') @error('message')
                                              <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
+                                        @enderror @endif
                                     </div>
                             </div>
 
@@ -105,10 +103,10 @@
               <div class="agent-p-contact p-t-30">
               <div class="agetn-contact-2">
                 <p><i class="icon-telephone114"></i> (+225) 07 69 69 22 68</p>
-                <a href="#.">
+                <a href="mailto:contact@sodefci.com">
                   <p><i class=" icon-icons142"></i>contact@sodefci.com</p>
                 </a>
-                <a href="#.">
+                <a href="/">
                   <p><i class="icon-browser2"></i>www.sodefci.com</p>
                 </a>
                 <p><i class="icon-icons74"></i>Abidjan, Côte d'Ivoire Koumassi Nord -Est</p>

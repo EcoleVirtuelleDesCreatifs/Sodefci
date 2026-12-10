@@ -41,7 +41,7 @@ class User extends \TCG\Voyager\Models\User
 
     public function espace_commercials()
     {
-        return $this->belongsToMany(EspaceCommercial::class);
+        return $this->belongsToMany(EspaceCommercial::class, 'user_espace', 'user_id', 'espace_id')->withTimestamps();
     }
 
 }

@@ -35,8 +35,20 @@ class DevisController extends Controller
 
         ]);
 
-        Mail::to('bilebossombra@gmail.com')->send(new TestMail());
+        $this->notifierEquipe();
         return redirect()->route('pages.devis')->with('success', 'Votre demande a été bien prise en compte ! Notre service client vous contactera.');
     }
 
+    /**
+     * Envoie la notification e-mail à l'équipe.
+     * Un problème SMTP ne doit jamais bloquer le visiteur : la demande est déjà enregistrée.
+     */
+    private function notifierEquipe()
+    {
+        try {
+            Mail::to(config('mail.notification_address'))->send(new TestMail());
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
 }
